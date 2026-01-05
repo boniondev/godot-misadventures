@@ -1,0 +1,64 @@
+[gd_scene load_steps=7 format=3 uid="uid://b0g11d05ss4p1"]
+
+[ext_resource type="Script" uid="uid://ced2dhvbym553" path="res://DoNotShip/PathfindingTest/Unthreaded/pathfinding_root.gd" id="1_5vnuu"]
+[ext_resource type="Script" uid="uid://wcjqp8xo3irs" path="res://DoNotShip/PathfindingTest/Common/target.gd" id="2_sfi8k"]
+
+[sub_resource type="Gradient" id="Gradient_5vnuu"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_m1gtk"]
+gradient = SubResource("Gradient_5vnuu")
+width = 32
+height = 32
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5vnuu"]
+size = Vector2(32, 32)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_5vnuu"]
+vertices = PackedVector2Array(2583.1094, 1454.0391, -717.53906, 1469.9375, -622.4219, -662.1875, 2844.7031, -733.7578)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-632, -672, -728, 1480, 2592, 1464, 2856, -744)])
+cell_size = 3.0
+
+[node name="Pathfinding" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5vnuu")
+
+[node name="Target" type="Node2D" parent="."]
+position = Vector2(910, 520)
+script = ExtResource("2_sfi8k")
+
+[node name="Sprite2D" type="Sprite2D" parent="Target"]
+texture = SubResource("GradientTexture2D_m1gtk")
+
+[node name="Area2D" type="Area2D" parent="Target"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Target/Area2D"]
+shape = SubResource("RectangleShape2D_5vnuu")
+
+[node name="Timer" type="Timer" parent="Target"]
+autostart = true
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+navigation_polygon = SubResource("NavigationPolygon_5vnuu")
+
+[node name="chaser_spawn_point_1" type="Marker2D" parent="."]
+position = Vector2(-448, 520)
+
+[node name="chaser_spawn_point_2" type="Marker2D" parent="."]
+position = Vector2(984, -528)
+
+[node name="chaser_spawn_point_3" type="Marker2D" parent="."]
+position = Vector2(2448, 528)
+
+[node name="chaser_spawn_point_4" type="Marker2D" parent="."]
+position = Vector2(936, 1304)
+
+[connection signal="position_changed" from="Target" to="." method="_on_target_position_changed"]
+[connection signal="timeout" from="Target/Timer" to="Target" method="_on_timer_timeout"]

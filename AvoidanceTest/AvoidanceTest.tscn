@@ -1,0 +1,71 @@
+[gd_scene load_steps=7 format=3 uid="uid://cvqioxksv3qm4"]
+
+[ext_resource type="Script" uid="uid://5p6q7wxggkas" path="res://DoNotShip/AvoidanceTest/RunnerAI.gd" id="1_r4aqc"]
+[ext_resource type="PackedScene" uid="uid://d1i78ouljikil" path="res://DoNotShip/AvoidanceTest/seeker.tscn" id="2_fcwwh"]
+
+[sub_resource type="Gradient" id="Gradient_druyf"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 1, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_oa5um"]
+gradient = SubResource("Gradient_druyf")
+width = 32
+height = 32
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r4aqc"]
+radius = 256.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fcwwh"]
+size = Vector2(32, 32)
+
+[node name="AvoidanceTest" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Runner" type="Node2D" parent="." groups=["Runner"]]
+position = Vector2(933, 523)
+script = ExtResource("1_r4aqc")
+
+[node name="Sprite2D" type="Sprite2D" parent="Runner"]
+texture = SubResource("GradientTexture2D_oa5um")
+
+[node name="Sight" type="Area2D" parent="Runner"]
+collision_layer = 0
+input_pickable = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Runner/Sight"]
+shape = SubResource("CircleShape2D_r4aqc")
+
+[node name="Presence" type="Area2D" parent="Runner"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Runner/Presence"]
+shape = SubResource("RectangleShape2D_fcwwh")
+
+[node name="Seeker" parent="." instance=ExtResource("2_fcwwh")]
+position = Vector2(651, 460)
+
+[node name="Seeker2" parent="." instance=ExtResource("2_fcwwh")]
+position = Vector2(770, 301)
+
+[node name="Seeker3" parent="." instance=ExtResource("2_fcwwh")]
+position = Vector2(1206, 514)
+
+[node name="Seeker4" parent="." instance=ExtResource("2_fcwwh")]
+position = Vector2(1105, 733)
+
+[node name="Seeker5" parent="." instance=ExtResource("2_fcwwh")]
+position = Vector2(1048, 270)
+
+[node name="Seeker6" parent="." instance=ExtResource("2_fcwwh")]
+position = Vector2(846, 763)
+
+[connection signal="area_entered" from="Runner/Sight" to="Runner" method="_on_LOS_enter"]
+[connection signal="area_exited" from="Runner/Sight" to="Runner" method="_on_LOS_exit"]

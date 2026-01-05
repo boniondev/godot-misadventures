@@ -1,0 +1,50 @@
+[gd_scene load_steps=6 format=3 uid="uid://c5xsn70v3meba"]
+
+[ext_resource type="Texture2D" uid="uid://b5i7bj38vkf8t" path="res://DoNotShip/ManeuveringTest/TinyShip.png" id="1_okmjp"]
+[ext_resource type="Script" uid="uid://cdqyycolo124b" path="res://DoNotShip/ManeuveringTest/PlaneController.gd" id="1_u0ka7"]
+
+[sub_resource type="GDScript" id="GDScript_u0ka7"]
+resource_name = "Cursor"
+script/source = "extends Node2D
+
+func _process(delta: float) -> void:
+	self.global_position = get_global_mouse_position()
+"
+
+[sub_resource type="Gradient" id="Gradient_u0ka7"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(1, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_cqu5m"]
+gradient = SubResource("Gradient_u0ka7")
+width = 10
+height = 10
+
+[node name="ManeuveringTest" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Plane" type="Node2D" parent="."]
+script = ExtResource("1_u0ka7")
+
+[node name="Sprite2D" type="Sprite2D" parent="Plane"]
+rotation = 1.5707964
+texture = ExtResource("1_okmjp")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 1088.0
+offset_top = 200.0
+offset_right = 1784.0
+offset_bottom = 416.0
+scroll_following = true
+
+[node name="Cursor" type="Node2D" parent="."]
+script = SubResource("GDScript_u0ka7")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cursor"]
+texture = SubResource("GradientTexture2D_cqu5m")

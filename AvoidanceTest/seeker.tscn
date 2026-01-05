@@ -1,0 +1,43 @@
+[gd_scene load_steps=6 format=3 uid="uid://d1i78ouljikil"]
+
+[ext_resource type="Script" uid="uid://cue6vfqcd8o38" path="res://DoNotShip/AvoidanceTest/SeekerAI.gd" id="1_julvi"]
+
+[sub_resource type="Gradient" id="Gradient_8dqnh"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(1, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_uxxki"]
+gradient = SubResource("Gradient_8dqnh")
+width = 32
+height = 32
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_druyf"]
+size = Vector2(32, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_julvi"]
+radius = 300.0
+
+[node name="Seeker" type="Node2D" groups=["Seeker"]]
+script = ExtResource("1_julvi")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = SubResource("GradientTexture2D_uxxki")
+
+[node name="Presence" type="Area2D" parent="."]
+collision_mask = 0
+input_pickable = false
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Presence"]
+shape = SubResource("RectangleShape2D_druyf")
+
+[node name="Sight" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sight"]
+shape = SubResource("CircleShape2D_julvi")
+
+[connection signal="area_entered" from="Sight" to="." method="_on_LOS_enter"]
+[connection signal="area_exited" from="Sight" to="." method="_on_LOS_exit"]

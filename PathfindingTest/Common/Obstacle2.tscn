@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://b5vybjobgeghy"]
+
+[sub_resource type="Gradient" id="Gradient_1okow"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(1, 1, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qwvub"]
+gradient = SubResource("Gradient_1okow")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1okow"]
+size = Vector2(64, 64)
+
+[node name="Obstacle2" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = SubResource("GradientTexture2D_qwvub")
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="."]
+vertices = PackedVector2Array(40, -40, -40, -40, -40, 40, 40, 40)
+affect_navigation_mesh = true
+carve_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_1okow")
