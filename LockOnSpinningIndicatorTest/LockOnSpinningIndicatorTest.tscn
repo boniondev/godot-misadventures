@@ -1,0 +1,213 @@
+[gd_scene format=3 uid="uid://bimh321mqb2ue"]
+
+[ext_resource type="Texture2D" uid="uid://p0f8t0fmrtgo" path="res://DoNotShip/LockOnSpinningIndicatorTest/straightline.svg" id="1_02o5y"]
+[ext_resource type="Script" uid="uid://bgaaobjwyyrm5" path="res://DoNotShip/LockOnSpinningIndicatorTest/IndicatorLogic.gd" id="1_ho6vd"]
+[ext_resource type="Script" uid="uid://bcci6lw6ng8" path="res://DoNotShip/LockOnSpinningIndicatorTest/LockOnSpinningIndicatorTestRoot.gd" id="1_jycvl"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ogqaf"]
+_surfaces = [{
+"2d": true,
+"aabb": AABB(-2, -32, 0, 4.00001, 64, 0),
+"attribute_data": PackedByteArray(0, 0, 8, 63, 0, 0, 0, 0, 0, 0, 240, 62, 0, 0, 0, 0, 0, 0, 240, 62, 0, 0, 128, 63, 0, 0, 8, 63, 0, 0, 128, 63),
+"format": 34393296913,
+"index_count": 6,
+"index_data": PackedByteArray(0, 0, 3, 0, 2, 0, 2, 0, 1, 0, 0, 0),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray(0, 0, 0, 64, 0, 0, 0, 194, 0, 0, 0, 192, 0, 0, 0, 194, 0, 0, 0, 192, 0, 0, 0, 66, 0, 0, 0, 64, 0, 0, 0, 66)
+}]
+
+[sub_resource type="Gradient" id="Gradient_jycvl"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_70klk"]
+gradient = SubResource("Gradient_jycvl")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ogqaf"]
+size = Vector2(64, 64)
+
+[sub_resource type="GDScript" id="GDScript_ogqaf"]
+script/source = "extends Node2D
+
+
+func _process(_delta: float) -> void:
+	self.global_position = get_global_mouse_position()
+"
+
+[sub_resource type="Gradient" id="Gradient_ho6vd"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(1, 0.798921, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_jycvl"]
+gradient = SubResource("Gradient_ho6vd")
+width = 8
+height = 8
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ogqaf"]
+radius = 64.0
+
+[node name="LockOnSpinningIndicatorTest" type="Control" unique_id=1972607843]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jycvl")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=59735885]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CoolerIndicator" type="Control" parent="." unique_id=153066747]
+anchors_preset = 0
+script = ExtResource("1_ho6vd")
+
+[node name="IndicatorPiece1" type="Control" parent="CoolerIndicator" unique_id=1733836482]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 0
+offset_left = -100.0
+offset_right = -100.0
+
+[node name="IndicatorFragment1" type="MeshInstance2D" parent="CoolerIndicator/IndicatorPiece1" unique_id=917277512]
+position = Vector2(22, -22)
+rotation = 0.7853982
+scale = Vector2(0.99999994, 0.99999994)
+mesh = SubResource("ArrayMesh_ogqaf")
+texture = ExtResource("1_02o5y")
+
+[node name="IndicatorFragment2" type="MeshInstance2D" parent="CoolerIndicator/IndicatorPiece1" unique_id=650616635]
+position = Vector2(22, 22)
+rotation = 2.3561945
+scale = Vector2(0.9999999, 0.9999999)
+mesh = SubResource("ArrayMesh_ogqaf")
+texture = ExtResource("1_02o5y")
+
+[node name="IndicatorPiece2" type="Control" parent="CoolerIndicator" unique_id=1900109376]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 0
+offset_left = 100.0
+offset_right = 100.0
+rotation = 3.1415927
+
+[node name="IndicatorFragment1" type="MeshInstance2D" parent="CoolerIndicator/IndicatorPiece2" unique_id=1811688741]
+position = Vector2(22, -22)
+rotation = 0.7853982
+scale = Vector2(0.99999994, 0.99999994)
+mesh = SubResource("ArrayMesh_ogqaf")
+texture = ExtResource("1_02o5y")
+
+[node name="IndicatorFragment2" type="MeshInstance2D" parent="CoolerIndicator/IndicatorPiece2" unique_id=1035007540]
+position = Vector2(22, 22)
+rotation = 2.3561945
+scale = Vector2(0.9999999, 0.9999999)
+mesh = SubResource("ArrayMesh_ogqaf")
+texture = ExtResource("1_02o5y")
+
+[node name="IndicatorPiece3" type="Control" parent="CoolerIndicator" unique_id=934706802]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 0
+offset_top = -100.0
+offset_bottom = -100.0
+rotation = 1.5707964
+
+[node name="IndicatorFragment1" type="MeshInstance2D" parent="CoolerIndicator/IndicatorPiece3" unique_id=1892213988]
+position = Vector2(22, -22)
+rotation = 0.7853982
+scale = Vector2(0.99999994, 0.99999994)
+mesh = SubResource("ArrayMesh_ogqaf")
+texture = ExtResource("1_02o5y")
+
+[node name="IndicatorFragment2" type="MeshInstance2D" parent="CoolerIndicator/IndicatorPiece3" unique_id=1250051324]
+position = Vector2(22, 22)
+rotation = 2.3561945
+scale = Vector2(0.9999999, 0.9999999)
+mesh = SubResource("ArrayMesh_ogqaf")
+texture = ExtResource("1_02o5y")
+
+[node name="IndicatorPiece4" type="Control" parent="CoolerIndicator" unique_id=967843874]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 0
+offset_top = 100.0
+offset_bottom = 100.0
+rotation = -1.5707964
+
+[node name="IndicatorFragment1" type="MeshInstance2D" parent="CoolerIndicator/IndicatorPiece4" unique_id=688833498]
+position = Vector2(22, -22)
+rotation = 0.7853982
+scale = Vector2(0.99999994, 0.99999994)
+mesh = SubResource("ArrayMesh_ogqaf")
+texture = ExtResource("1_02o5y")
+
+[node name="IndicatorFragment2" type="MeshInstance2D" parent="CoolerIndicator/IndicatorPiece4" unique_id=586835493]
+position = Vector2(22, 22)
+rotation = 2.3561945
+scale = Vector2(0.9999999, 0.9999999)
+mesh = SubResource("ArrayMesh_ogqaf")
+texture = ExtResource("1_02o5y")
+
+[node name="TestEnemy" type="Node2D" parent="." unique_id=593683627 groups=["enemies"]]
+position = Vector2(640, 540)
+
+[node name="Sprite2D" type="Sprite2D" parent="TestEnemy" unique_id=1040516631]
+texture = SubResource("GradientTexture2D_70klk")
+
+[node name="Area2D" type="Area2D" parent="TestEnemy" unique_id=592171648]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestEnemy/Area2D" unique_id=1126628876]
+shape = SubResource("RectangleShape2D_ogqaf")
+
+[node name="TestEnemy2" type="Node2D" parent="." unique_id=1108558122 groups=["enemies"]]
+position = Vector2(1280, 554)
+
+[node name="Sprite2D" type="Sprite2D" parent="TestEnemy2" unique_id=1334559923]
+texture = SubResource("GradientTexture2D_70klk")
+
+[node name="Area2D" type="Area2D" parent="TestEnemy2" unique_id=1444384939]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestEnemy2/Area2D" unique_id=1007322026]
+shape = SubResource("RectangleShape2D_ogqaf")
+
+[node name="TestEnemy3" type="Node2D" parent="." unique_id=1641999712 groups=["enemies"]]
+position = Vector2(960, 360)
+
+[node name="Sprite2D" type="Sprite2D" parent="TestEnemy3" unique_id=38535617]
+texture = SubResource("GradientTexture2D_70klk")
+
+[node name="Area2D" type="Area2D" parent="TestEnemy3" unique_id=1977821932]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestEnemy3/Area2D" unique_id=1211689637]
+shape = SubResource("RectangleShape2D_ogqaf")
+
+[node name="TestEnemy4" type="Node2D" parent="." unique_id=600135784 groups=["enemies"]]
+position = Vector2(960, 720)
+
+[node name="Sprite2D" type="Sprite2D" parent="TestEnemy4" unique_id=1106765805]
+texture = SubResource("GradientTexture2D_70klk")
+
+[node name="Area2D" type="Area2D" parent="TestEnemy4" unique_id=1273438052]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestEnemy4/Area2D" unique_id=684094044]
+shape = SubResource("RectangleShape2D_ogqaf")
+
+[node name="Cursor" type="Node2D" parent="." unique_id=1540766048]
+script = SubResource("GDScript_ogqaf")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cursor" unique_id=1993603573]
+texture = SubResource("GradientTexture2D_jycvl")
+
+[node name="Area2D" type="Area2D" parent="Cursor" unique_id=1651537645]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cursor/Area2D" unique_id=945327382]
+shape = SubResource("CircleShape2D_ogqaf")
+
+[connection signal="closest_changed" from="." to="CoolerIndicator" method="_on_lock_on_spinning_indicator_test_closest_changed"]
+[connection signal="area_entered" from="Cursor/Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Cursor/Area2D" to="." method="_on_area_2d_area_exited"]
